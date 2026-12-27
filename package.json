@@ -1,0 +1,60 @@
+{
+  "name": "usaco-aker-desktop",
+  "version": "0.1.0",
+  "description": "USACO AKer Desktop - three-column AI competition IDE with Ultrafast flow",
+  "author": "easonzhao",
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --config vite.config.mjs\" \"wait-on tcp:5173 && electron .\"",
+    "start": "vite build --config vite.config.mjs && electron .",
+    "dbg": "electron .",
+    "build:app": "vite build --config vite.config.mjs && electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.usaco.aker",
+    "productName": "USACO AKer",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "src/**",
+      "prompts/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools",
+      "extendInfo": {
+        "NSBluetoothAlwaysUsageDescription": "用于连接小米手环，在比赛/模拟赛期间记录心率曲线",
+        "NSBluetoothPeripheralUsageDescription": "用于连接小米手环读取心率"
+      }
+    },
+    "dmg": {
+      "sign": false
+    },
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    }
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.16",
+    "@astryxdesign/theme-stone": "^0.7.16",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@earendil-works/pi-coding-agent": "^0.83.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "@vitejs/plugin-react": "^6.0.5",
+    "codemirror": "^6.0.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "vite": "^8.2.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.16",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  }
+}
